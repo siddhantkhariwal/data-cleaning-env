@@ -220,7 +220,13 @@ def compute_similarity_score(current_data: List[Dict], target_data: List[Dict]) 
     penalty = extra_rows * len(target_cols)
 
     score = matching_cells / (total_cells + penalty) if (total_cells + penalty) > 0 else 0.0
-    return round(min(max(score, 0.0), 1.0), 4)
+    # Clamp to strictly within (0, 1) — never exactly 0.0 or 1.0
+    score = min(max(score, 0.0), 1.0)
+    if score <= 0.0:
+        score = 0.01
+    if score >= 1.0:
+        score = 0.99
+    return round(score, 4)
 
 
 def _values_match(val1: Any, val2: Any) -> bool:

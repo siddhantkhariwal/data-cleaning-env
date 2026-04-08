@@ -98,12 +98,12 @@ class DataCleaningEnvironment(Environment[DataCleaningAction, DataCleaningObserv
         if "Error" in feedback or "Unknown" in feedback:
             reward = -0.05
 
-        # Bonus for reaching perfect score
+        # Bonus for reaching near-perfect score
         done = False
-        if new_score >= 0.999:
+        if new_score >= 0.98:
             reward += 0.1  # Completion bonus
             done = True
-            feedback += " Perfect score achieved!"
+            feedback += " Near-perfect score achieved!"
 
         if self._state.step_count >= self._max_steps:
             done = True

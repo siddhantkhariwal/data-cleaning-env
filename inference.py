@@ -206,8 +206,9 @@ async def run_task(client: OpenAI, task_name: str) -> None:
             if done:
                 break
 
-        score = obs_data.get("data_quality_score", 0.0)
-        score = min(max(score, 0.0), 1.0)
+        score = obs_data.get("data_quality_score", 0.01)
+        # Clamp strictly within (0, 1) — never exactly 0.0 or 1.0
+        score = min(max(score, 0.01), 0.99)
         success = score >= 0.5
 
     except Exception as exc:

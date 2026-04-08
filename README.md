@@ -1,3 +1,14 @@
+---
+title: Data Cleaning Environment
+emoji: 🧹
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8000
+tags:
+  - openenv
+---
+
 # Data Cleaning Environment
 
 A real-world OpenEnv RL environment for training AI agents to clean messy datasets. Data cleaning is one of the most time-consuming tasks in data science — this environment lets agents learn to identify and fix data quality issues through interactive step-by-step cleaning.

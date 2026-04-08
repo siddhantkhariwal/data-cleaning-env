@@ -1,0 +1,21 @@
+[project]
+name = "openenv-data-cleaning"
+version = "0.1.0"
+description = "Data Cleaning RL Environment for OpenEnv - Train agents to clean messy real-world datasets"
+requires-python = ">=3.10"
+dependencies = [
+    "openenv-core[core]>=0.2.2",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+server = "data_cleaning_env.server.app:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.setuptools.packages.find]
+include = ["data_cleaning_env*"]
